@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SŌN 01 — Architectural Acoustic Monolith · Seoul & Zurich</title>
+  <meta name="description" content="SŌN 01 — CNC 아노다이징 알루미늄과 현무암 코어로 조각한 건축적 어쿠스틱 모노리스. 정밀 음향 공학과 미니멀 산업 디자인의 결합." />
+  <meta property="og:title" content="SŌN 01 — Architectural Acoustic Monolith" />
+  <meta property="og:description" content="Sound, sculpted in stone and aluminum. Interactive acoustic monolith engineered in Seoul & Zurich." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Typography: Instrument Serif + Plus Jakarta Sans + JetBrains Mono + Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Architectural Scroll Progress Line -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#overview" class="brand" aria-label="SŌN Home">
+        <span class="brand__mark" aria-hidden="true">
+          <span class="brand__ring"></span>
+          <span class="brand__dot"></span>
+        </span>
+        <span class="brand__wordmark">SŌN</span>
+        <span class="brand__meta mono">01 / SEOUL·ZURICH</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#acoustics" class="nav-link"><span class="mono">01</span> <span data-i18n="nav_acoustics">음향 구조</span></a>
+        <a href="#calibration" class="nav-link"><span class="mono">02</span> <span data-i18n="nav_calibration">캘리브레이션</span></a>
+        <a href="#craft" class="nav-link"><span class="mono">03</span> <span data-i18n="nav_craft">크래프트</span></a>
+        <a href="#space" class="nav-link"><span class="mono">04</span> <span data-i18n="nav_space">공간 시뮬레이터</span></a>
+        <a href="#editions" class="nav-link"><span class="mono">05</span> <span data-i18n="nav_editions">에디션</span></a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="audio-pill" id="headerAudioToggle" aria-pressed="false" title="Toggle Live Acoustic Synth">
+          <span class="audio-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="mono audio-pill__label" data-i18n="audio_off">SOUND OFF</span>
+        </button>
+
+        <button type="button" class="icon-toggle mono" id="langToggle" aria-label="Switch Language">
+          EN
+        </button>
+
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle Light/Dark Studio Mode" title="Studio Theme">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--primary btn--sm" data-open-modal="reserve" data-i18n="cta_reserve">예약하기</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 00 / HERO -->
+    <section class="hero" id="overview">
+      <div class="container">
+        <!-- Swiss Telemetry Strip -->
+        <div class="telemetry-strip mono">
+          <div class="telemetry-item">
+            <span class="status-dot"></span>
+            <span data-i18n="tel_object">OBJECT NO. 01 — MONOLITH</span>
+          </div>
+          <div class="telemetry-item hide-sm">6061-T6 ANODIZED + BASALT CORE</div>
+          <div class="telemetry-item hide-md">22 HZ — 40 KHZ (±1.2 DB)</div>
+          <div class="telemetry-item">EDITION 2026 · 300 UNITS</div>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Left Editorial Column -->
+          <div class="hero-copy reveal">
+            <p class="eyebrow mono" data-i18n="hero_eyebrow">ARCHITECTURAL SOUND INSTRUMENT</p>
+            <h1 class="hero-title">
+              <span data-i18n="hero_line1">소리를 조각하는</span><br />
+              <em class="serif-italic" data-i18n="hero_line2">건축적 모노리스.</em>
+            </h1>
+            <p class="hero-lead" data-i18n="hero_lead">
+              SŌN 01은 정밀 절삭된 항공 등급 알루미늄과 18.4kg 고밀도 현무암 코어가 결합된
+              단일 음향 오브제입니다. 공진 없는 순수한 정적 위에서 공간 전체를 감싸는 입체 음향을 구현합니다.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#calibration" class="btn btn--primary">
+                <span data-i18n="hero_cta_primary">어쿠스틱 엔진 체험</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="btn btn--ghost" id="heroPlayBtn">
+                <span class="pulse-ring" aria-hidden="true"></span>
+                <span data-i18n="hero_cta_audio">하모닉 사운드 듣기</span>
+              </button>
+            </div>
+
+            <!-- Hairline Spec Metrics -->
+            <div class="hero-metrics">
+              <div class="metric">
+                <span class="metric__val mono">22<small>Hz</small></span>
+                <span class="metric__label" data-i18n="metric_bass">초저역 주파수 하한</span>
+              </div>
+              <div class="metric">
+                <span class="metric__val mono">0.002<small>%</small></span>
+                <span class="metric__label" data-i18n="metric_thd">전고조파 왜곡률 (THD)</span>
+              </div>
+              <div class="metric">
+                <span class="metric__val mono">360<small>°</small></span>
+                <span class="metric__label" data-i18n="metric_disp">무지향성 음장 분산</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Architectural Monolith Canvas Showcase -->
+          <div class="hero-stage reveal" id="heroStage">
+            <div class="stage-frame">
+              <!-- Registration Crosshairs -->
+              <span class="crosshair crosshair--tl" aria-hidden="true"></span>
+              <span class="crosshair crosshair--tr" aria-hidden="true"></span>
+              <span class="crosshair crosshair--bl" aria-hidden="true"></span>
+              <span class="crosshair crosshair--br" aria-hidden="true"></span>
+
+              <div class="stage-topbar mono">
+                <span>RENDER // INTERACTIVE CHASSIS</span>
+                <span id="heroFinishLabel">RAW 6061-T6 SILVER</span>
+              </div>
+
+              <!-- High-DPI Interactive Hardware Canvas -->
+              <canvas id="monolithCanvas" class="monolith-canvas" aria-label="Interactive 3D-lit SŌN 01 Acoustic Monolith"></canvas>
+
+              <!-- Interactive Finish & Dial Bar -->
+              <div class="stage-bottombar">
+                <div class="swatch-group" role="radiogroup" aria-label="Select Material Finish">
+                  <button type="button" class="swatch is-active" data-finish="silver" title="Raw Anodized Silver">
+                    <span class="swatch__chip swatch__chip--silver"></span>
+                    <span class="mono">AL-01</span>
+                  </button>
+                  <button type="button" class="swatch" data-finish="obsidian" title="Obsidian Basalt">
+                    <span class="swatch__chip swatch__chip--obsidian"></span>
+                    <span class="mono">OB-02</span>
+                  </button>
+                  <button type="button" class="swatch" data-finish="travertine" title="Warm Travertine">
+                    <span class="swatch__chip swatch__chip--travertine"></span>
+                    <span class="mono">TR-03</span>
+                  </button>
+                </div>
+
+                <div class="stage-hint mono" id="heroStageStatus">
+                  <span class="status-dot"></span>
+                  <span data-i18n="stage_hint">다이얼 클릭 · 마우스로 조명 탐색</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ACOUSTIC PHILOSOPHY -->
+    <section class="section" id="acoustics">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index mono">01 / ACOUSTIC ARCHITECTURE</div>
+          <div class="section-head__grid">
+            <h2 class="section-title">
+              <span data-i18n="ac_title_1">형태가 곧 음향의</span>
+              <em class="serif-italic" data-i18n="ac_title_2">물리학이 될 때.</em>
+            </h2>
+            <p class="section-desc" data-i18n="ac_desc">
+              불필요한 장식을 모두 덜어낸 기하학적 비례는 단순한 미학이 아닙니다.
+              내부 정재파를 완벽히 소거하고, 어느 위치에서나 동일한 위상 정합성을 유지하기 위한 건축적 해답입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 01 -->
+          <article class="pillar-card reveal">
+            <div class="pillar-card__head mono">
+              <span>01</span>
+              <span>INERTIAL CORE</span>
+            </div>
+            <div class="pillar-visual" aria-hidden="true">
+              <svg viewBox="0 0 260 150" class="tech-svg">
+                <line x1="20" y1="130" x2="240" y2="130" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3"/>
+                <rect x="82" y="22" width="96" height="108" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <rect x="96" y="42" width="68" height="88" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="2 2"/>
+                <line x1="130" y1="12" x2="130" y2="140" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>
+                <circle cx="130" cy="76" r="20" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+                <circle cx="130" cy="76" r="4" fill="var(--accent)"/>
+                <text x="188" y="40" class="svg-label">18.4 KG</text>
+                <text x="188" y="54" class="svg-label">BASALT</text>
+              </svg>
+            </div>
+            <h3 class="pillar-title" data-i18n="p1_title">무공진 현무암 모노리스</h3>
+            <p class="pillar-text" data-i18n="p1_desc">
+              CNC 통절삭 알루미늄 셸 내부에 천연 현무암 복합 코어를 압입하여
+              최대 출력에서도 캐비닛 자체 진동을 0.01mm 미만으로 억제합니다.
+            </p>
+          </article>
+
+          <!-- Pillar 02 -->
+          <article class="pillar-card reveal">
+            <div class="pillar-card__head mono">
+              <span>02</span>
+              <span>RADIAL DISPERSION</span>
+            </div>
+            <div class="pillar-visual" aria-hidden="true">
+              <svg viewBox="0 0 260 150" class="tech-svg tech-svg--radial">
+                <circle cx="130" cy="75" r="56" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="2 3"/>
+                <circle cx="130" cy="75" r="40" fill="none" stroke="currentColor" stroke-opacity="0.32" class="pulse-circle"/>
+                <circle cx="130" cy="75" r="24" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
+                <circle cx="130" cy="75" r="9" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+                <circle cx="130" cy="75" r="2.5" fill="var(--accent)"/>
+                <line x1="60" y1="75" x2="200" y2="75" stroke="currentColor" stroke-opacity="0.15"/>
+                <line x1="130" y1="12" x2="130" y2="138" stroke="currentColor" stroke-opacity="0.15"/>
+                <text x="192" y="28" class="svg-label">360°</text>
+                <text x="192" y="42" class="svg-label">PHASE LOCK</text>
+              </svg>
+            </div>
+            <h3 class="pillar-title" data-i18n="p2_title">360° 동축 음향 렌즈</h3>
+            <p class="pillar-text" data-i18n="p2_desc">
+              베릴륨 돔 트위터와 3,840개 마이크로 천공 음향 렌즈가 결합되어
+              스위트 스팟의 제약을 넘어 공간 전체에 균질한 사운드스테이지를 펼칩니다.
+            </p>
+          </article>
+
+          <!-- Pillar 03 -->
+          <article class="pillar-card reveal">
+            <div class="pillar-card__head mono">
+              <span>03</span>
+              <span>SPATIAL DSP</span>
+            </div>
+            <div class="pillar-visual" aria-hidden="true">
+              <svg viewBox="0 0 260 150" class="tech-svg">
+                <path d="M 22 108 Q 68 108, 92 66 T 156 54 T 238 84" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M 22 92 Q 70 68, 128 68 T 238 68" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+                <circle cx="78" cy="72" r="3.5" fill="var(--accent)"/>
+                <circle cx="158" cy="68" r="3.5" fill="var(--accent)"/>
+                <line x1="22" y1="125" x2="238" y2="125" stroke="currentColor" stroke-opacity="0.25"/>
+                <text x="22" y="140" class="svg-label">20 HZ</text>
+                <text x="114" y="140" class="svg-label">1 KHZ</text>
+                <text x="204" y="140" class="svg-label">40 KHZ</text>
+              </svg>
+            </div>
+            <h3 class="pillar-title" data-i18n="p3_title">실시간 공간 적응 보정</h3>
+            <p class="pillar-text" data-i18n="p3_desc">
+              내장된 6채널 MEMS 어레이가 벽면 반사와 잔향 시간(RT60)을 밀리초 단위로 측정해
+              콘크리트, 원목, 석재 공간마다 최적의 주파수 응답을 자동 조율합니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / INTERACTIVE ACOUSTIC CALIBRATION DECK -->
+    <section class="section section--tinted" id="calibration">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index mono">02 / INTERACTIVE ACOUSTIC ENGINE</div>
+          <div class="section-head__grid">
+            <h2 class="section-title">
+              <span data-i18n="cal_title_1">직접 조율하고,</span>
+              <em class="serif-italic" data-i18n="cal_title_2">실시간으로 청음하다.</em>
+            </h2>
+            <p class="section-desc" data-i18n="cal_desc">
+              브라운 아틀리에 계측기에서 영감을 받은 인터랙티브 캘리브레이션 데크입니다.
+              하모닉 테스트 톤을 켜고 공간 모드와 배음 다이얼을 직접 조작해 보세요.
+            </p>
+          </div>
+        </div>
+
+        <div class="calibration-deck reveal">
+          <!-- Left: Real-Time Standing-Wave & Frequency Visualizer -->
+          <div class="deck-display">
+            <div class="deck-display__top mono">
+              <div class="deck-led">
+                <span class="led-dot" id="synthLed"></span>
+                <span id="synthStatusText">ENGINE STANDBY</span>
+              </div>
+              <div class="deck-specs">
+                <span>SR 96 KHZ / 32-BIT</span>
+                <span id="liveFreqReadout">PEAK 432.0 HZ</span>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="acousticCanvas" aria-label="Real-time Acoustic Wave and Frequency Response Visualizer"></canvas>
+            </div>
+
+            <div class="deck-telemetry mono">
+              <div class="tel-cell">
+                <span class="tel-cell__k">ROOM MODE</span>
+                <strong id="telRoom">STUDIO</strong>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell__k">RT60 DECAY</span>
+                <strong id="telRt60">0.34 s</strong>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell__k">SUB FLOOR</span>
+                <strong id="telSub">24 Hz</strong>
+              </div>
+              <div class="tel-cell">
+                <span class="tel-cell__k">DISPERSION</span>
+                <strong id="telDisp">240°</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Tactile Hardware Controls -->
+          <div class="deck-controls">
+            <!-- Audio Power & Chord Preset -->
+            <div class="control-block">
+              <div class="control-block__head mono">
+                <span data-i18n="ctrl_power">01 // HARMONIC SYNTH ENGINE</span>
+                <span class="badge-mono">WEB AUDIO API</span>
+              </div>
+
+              <div class="synth-bar">
+                <button type="button" class="btn btn--accent btn--full" id="deckPlayToggle">
+                  <span class="play-indicator" aria-hidden="true"></span>
+                  <span id="deckPlayLabel" data-i18n="deck_play_start">하모닉 테스트 톤 재생</span>
+                </button>
+              </div>
+
+              <div class="segmented" role="radiogroup" aria-label="Harmonic Voicing" id="chordGroup">
+                <button type="button" class="seg-btn is-active mono" data-chord="dm9">D MIN 9</button>
+                <button type="button" class="seg-btn mono" data-chord="fmaj7">F MAJ 7</button>
+                <button type="button" class="seg-btn mono" data-chord="pure432">432 HZ DRONE</button>
+              </div>
+            </div>
+
+            <!-- Room Acoustics Mode -->
+            <div class="control-block">
+              <div class="control-block__head mono">
+                <span data-i18n="ctrl_room">02 // ARCHITECTURAL SPACE PRESET</span>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="Room Mode" id="roomModeGroup">
+                <button type="button" class="seg-btn is-active" data-room="studio">
+                  <span class="mono">STUDIO</span>
+                  <small data-i18n="room_studio">니어필드</small>
+                </button>
+                <button type="button" class="seg-btn" data-room="gallery">
+                  <span class="mono">GALLERY</span>
+                  <small data-i18n="room_gallery">콘크리트</small>
+                </button>
+                <button type="button" class="seg-btn" data-room="atrium">
+                  <span class="mono">ATRIUM</span>
+                  <small data-i18n="room_atrium">대공간</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Precision Parametric Sliders -->
+            <div class="control-block">
+              <div class="control-block__head mono">
+                <span data-i18n="ctrl_params">03 // PARAMETRIC TUNING</span>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label for="sliderWarmth" data-i18n="param_warmth">하모닉 온도 (Warmth)</label>
+                  <span class="mono" id="valWarmth">+2.4 dB</span>
+                </div>
+                <input type="range" id="sliderWarmth" min="0" max="100" value="62" class="precision-range" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label for="sliderDispersion" data-i18n="param_dispersion">공간 확산각 (Dispersion)</label>
+                  <span class="mono" id="valDispersion">240°</span>
+                </div>
+                <input type="range" id="sliderDispersion" min="90" max="360" value="240" class="precision-range" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label for="sliderSub" data-i18n="param_sub">서브베이스 확장 (Sub-Bass)</label>
+                  <span class="mono" id="valSub">24 Hz</span>
+                </div>
+                <input type="range" id="sliderSub" min="22" max="48" value="24" class="precision-range" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / CRAFT & EXPLODED HARDWARE ANATOMY -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index mono">03 / MATERIAL CRAFT & ANATOMY</div>
+          <div class="section-head__grid">
+            <h2 class="section-title">
+              <span data-i18n="craft_title_1">0.02mm 공차로 완성된</span>
+              <em class="serif-italic" data-i18n="craft_title_2">정밀 기구 설계.</em>
+            </h2>
+            <p class="section-desc" data-i18n="craft_desc">
+              스위스 정밀 가공과 서울 아틀리에의 수작업 아노다이징이 만났습니다.
+              아래 도면을 분해하여 SŌN 01의 4중 음향 레이어를 탐색해 보세요.
+            </p>
+          </div>
+        </div>
+
+        <div class="anatomy-grid reveal">
+          <!-- Interactive Exploded Blueprint -->
+          <div class="blueprint-stage" id="blueprintStage">
+            <div class="blueprint-toolbar">
+              <span class="mono blueprint-code">CAD // ORTHOGRAPHIC SECTION A-A</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="explodeToggle" aria-pressed="false">
+                <span class="mono" data-i18n="explode_btn">분해도 펼치기</span>
+              </button>
+            </div>
+
+            <div class="exploded-stack" id="explodedStack">
+              <!-- Layer 1: Rotary Dial & Acoustic Crown -->
+              <button type="button" class="stack-layer is-selected" data-layer="0" style="--idx:0">
+                <div class="layer-graphic layer-graphic--crown">
+                  <div class="crown-dial"></div>
+                  <div class="crown-plate"></div>
+                </div>
+                <span class="layer-tag mono">01 · ENCODER</span>
+              </button>
+
+              <!-- Layer 2: CNC Micro-Perforated Grille -->
+              <button type="button" class="stack-layer" data-layer="1" style="--idx:1">
+                <div class="layer-graphic layer-graphic--grille">
+                  <div class="grille-dots"></div>
+                </div>
+                <span class="layer-tag mono">02 · CNC GRILLE</span>
+              </button>
+
+              <!-- Layer 3: Coaxial Driver & Waveguide -->
+              <button type="button" class="stack-layer" data-layer="2" style="--idx:2">
+                <div class="layer-graphic layer-graphic--driver">
+                  <div class="driver-cone"></div>
+                </div>
+                <span class="layer-tag mono">03 · COAXIAL CORE</span>
+              </button>
+
+              <!-- Layer 4: Basalt Inertial Monolith Plinth -->
+              <button type="button" class="stack-layer" data-layer="3" style="--idx:3">
+                <div class="layer-graphic layer-graphic--plinth">
+                  <div class="plinth-block"></div>
+                </div>
+                <span class="layer-tag mono">04 · BASALT BASE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Layer Inspector -->
+          <div class="anatomy-inspector">
+            <div class="layer-tabs mono" role="tablist">
+              <button type="button" class="layer-tab is-active" data-layer="0">01</button>
+              <button type="button" class="layer-tab" data-layer="1">02</button>
+              <button type="button" class="layer-tab" data-layer="2">03</button>
+              <button type="button" class="layer-tab" data-layer="3">04</button>
+            </div>
+
+            <div class="inspector-body" id="inspectorBody">
+              <span class="mono inspector-code" id="inspCode">SUB-ASSEMBLY 01 / 04</span>
+              <h3 class="inspector-title" id="inspTitle">시그널 버밀리온 햅틱 인코더</h3>
+              <p class="inspector-desc" id="inspDesc">
+                비접촉 마그네틱 홀 센서를 내장한 절삭 알루미늄 로터리 다이얼입니다.
+                0.5dB 단위의 정밀한 볼륨 제어와 물리적 무게감을 동시에 전달합니다.
+              </p>
+              <dl class="inspector-specs mono" id="inspSpecs">
+                <div><dt>MATERIAL</dt><dd>Anodized 6061-T6</dd></div>
+                <div><dt>RESOLUTION</dt><dd>1,024 steps / rev</dd></div>
+                <div><dt>TOLERANCE</dt><dd>±0.015 mm</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swiss Museum Technical Specification Ledger -->
+        <div class="spec-ledger reveal">
+          <div class="spec-ledger__head mono">
+            <span>TECHNICAL SPECIFICATION LEDGER</span>
+            <span>MODEL SŌN-01-REV.C</span>
+          </div>
+          <div class="spec-rows">
+            <div class="spec-row">
+              <span class="spec-k mono">ACOUSTIC TOPOLOGY</span>
+              <span class="spec-v" data-i18n="spec_topo">3-Way Active Coaxial · 1× 28mm Beryllium Tweeter, 1× 5.5" Carbon Mid, 2× 6.5" Force-Canceling Woofers</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k mono">AMPLIFICATION</span>
+              <span class="spec-v" data-i18n="spec_amp">4× Custom GaN Class-D Monoblocks · 640W RMS Total Continuous Output</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k mono">FREQUENCY RESPONSE</span>
+              <span class="spec-v mono">22 Hz – 40,000 Hz (-3 dB) · 108 dB Max SPL @ 1m</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k mono">CONNECTIVITY</span>
+              <span class="spec-v">AirPlay 2 · Roon Ready · Tidal Connect · HDMI eARC · Optical TOSLINK · Balanced XLR</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k mono">DIMENSIONS & MASS</span>
+              <span class="spec-v mono">248 × 248 × 610 mm · 18.4 kg (Monolithic Basalt Core)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / INTERACTIVE SPATIAL ACOUSTICS SIMULATOR -->
+    <section class="section section--tinted" id="space">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index mono">04 / SPATIAL ACOUSTIC FIELD</div>
+          <div class="section-head__grid">
+            <h2 class="section-title">
+              <span data-i18n="space_title_1">어떤 건축 공간에서도</span>
+              <em class="serif-italic" data-i18n="space_title_2">완벽한 음장 균형.</em>
+            </h2>
+            <p class="section-desc" data-i18n="space_desc">
+              도면 위의 SŌN 01 스피커 위치를 드래그해 보세요. 벽면 반사와 파동 간섭을
+              실시간으로 계산하여 공간 전체의 음압 균일도를 시각화합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="room-sim reveal">
+          <div class="room-sim__canvas-col">
+            <div class="room-sim__bar mono">
+              <span>PLAN VIEW // WAVE PROPAGATION</span>
+              <span id="roomCoords">POS X: 50% · Y: 44%</span>
+            </div>
+            <canvas id="roomCanvas" aria-label="Interactive Architectural Room Wave Propagation Simulator"></canvas>
+            <div class="room-sim__foot mono">
+              <span data-i18n="room_drag_hint">스피커 포인트(●)를 드래그하여 배치 테스트</span>
+              <span id="roomCoverage">UNIFORMITY: 96.4%</span>
+            </div>
+          </div>
+
+          <div class="room-sim__info">
+            <div class="preset-spaces">
+              <span class="mono preset-label">ARCHITECTURAL PROFILES</span>
+              <button type="button" class="space-card is-active" data-space="hannam">
+                <div class="space-card__top mono">
+                  <span>SEOUL · HANNAM</span>
+                  <span>84 m²</span>
+                </div>
+                <strong data-i18n="sp_hannam">한남동 노출 콘크리트 갤러리</strong>
+                <p data-i18n="sp_hannam_d">높은 반사율의 미장 벽면에 맞춰 2차 반사파를 위상 상쇄합니다.</p>
+              </button>
+
+              <button type="button" class="space-card" data-space="zurich">
+                <div class="space-card__top mono">
+                  <span>ZURICH · SEEFELD</span>
+                  <span>52 m²</span>
+                </div>
+                <strong data-i18n="sp_zurich">취리히 오크 팀버 로프트</strong>
+                <p data-i18n="sp_zurich_d">따뜻한 목재 흡음 특성을 반영해 중·고역 개방감을 극대화합니다.</p>
+              </button>
+
+              <button type="button" class="space-card" data-space="pavilion">
+                <div class="space-card__top mono">
+                  <span>KYOTO · PAVILION</span>
+                  <span>118 m²</span>
+                </div>
+                <strong data-i18n="sp_pavilion">트래버틴 아트리움 라운지</strong>
+                <p data-i18n="sp_pavilion_d">개방된 석재 대공간에서 360° 무지향성 음압을 균등하게 분산합니다.</p>
+              </button>
+            </div>
+
+            <blockquote class="editorial-quote">
+              <p data-i18n="quote_text">
+                “기계가 존재감을 과시하는 대신 건축의 여백 속으로 스며듭니다.
+                눈을 감으면 스피커의 위치는 사라지고 오직 순수한 음장만 남습니다.”
+              </p>
+              <footer class="mono">
+                — MIN-JUN SEO, ARCHITECT · SEOUL LISTENING PAVILION
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / EDITIONS & CONFIGURATOR -->
+    <section class="section" id="editions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index mono">05 / EDITION 2026 ALLOCATION</div>
+          <div class="section-head__grid">
+            <h2 class="section-title">
+              <span data-i18n="ed_title_1">소량 번호 각인</span>
+              <em class="serif-italic" data-i18n="ed_title_2">아틀리에 에디션.</em>
+            </h2>
+            <p class="section-desc" data-i18n="ed_desc">
+              모든 SŌN 01은 개별 무향실(Anechoic Chamber) 측정 인증서와 고유 에디션 넘버가 각인되어 출고됩니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="configurator reveal">
+          <div class="editions-cards" id="editionCards">
+            <button type="button" class="edition-card is-selected" data-edition="silver">
+              <div class="edition-swatch edition-swatch--silver"></div>
+              <div class="edition-meta">
+                <span class="mono edition-code">EDITION 01 · AL-6061</span>
+                <h3 data-i18n="ed_silver">로우 아노다이징 실버</h3>
+                <p data-i18n="ed_silver_d">비드 블라스트 무광 알루미늄 + 시그널 버밀리온 다이얼</p>
+              </div>
+              <div class="edition-price mono" data-krw="4800000" data-usd="3600">₩4,800,000</div>
+            </button>
+
+            <button type="button" class="edition-card" data-edition="obsidian">
+              <div class="edition-swatch edition-swatch--obsidian"></div>
+              <div class="edition-meta">
+                <span class="mono edition-code">EDITION 02 · OB-BASALT</span>
+                <h3 data-i18n="ed_obsidian">옵시디언 바살트</h3>
+                <p data-i18n="ed_obsidian_d">딥 블랙 하드 아노다이징 + 다크 현무암 모노리스 마감</p>
+              </div>
+              <div class="edition-price mono" data-krw="5100000" data-usd="3850">₩5,100,000</div>
+            </button>
+
+            <button type="button" class="edition-card" data-edition="travertine">
+              <div class="edition-swatch edition-swatch--travertine"></div>
+              <div class="edition-meta">
+                <span class="mono edition-code">EDITION 03 · TR-ATELIER</span>
+                <h3 data-i18n="ed_travertine">웜 트래버틴 리미티드</h3>
+                <p data-i18n="ed_travertine_d">샴페인 티타늄 셸 + 이탈리안 혼드 트래버틴 플린스 (50대 한정)</p>
+              </div>
+              <div class="edition-price mono" data-krw="5900000" data-usd="4400">₩5,900,000</div>
+            </button>
+          </div>
+
+          <!-- Summary Panel -->
+          <aside class="config-summary">
+            <div class="summary-top mono">
+              <span>ALLOCATION SUMMARY</span>
+              <span class="badge-live">BATCH 04 OPEN</span>
+            </div>
+
+            <div class="pair-toggle">
+              <button type="button" class="pair-btn is-active" data-qty="1">
+                <span data-i18n="cfg_single">싱글 모노리스</span>
+                <small class="mono">1 UNIT · 360°</small>
+              </button>
+              <button type="button" class="pair-btn" data-qty="2">
+                <span data-i18n="cfg_pair">스테레오 페어</span>
+                <small class="mono">2 UNITS · -5%</small>
+              </button>
+            </div>
+
+            <dl class="summary-lines">
+              <div>
+                <dt data-i18n="sum_finish">선택 마감</dt>
+                <dd id="sumFinish">로우 아노다이징 실버</dd>
+              </div>
+              <div>
+                <dt data-i18n="sum_serial">예상 시리얼</dt>
+                <dd class="mono" id="sumSerial">NO. 0142 / 300</dd>
+              </div>
+              <div>
+                <dt data-i18n="sum_delivery">인도 일정</dt>
+                <dd id="sumDelivery" data-i18n="sum_delivery_val">2026년 12월 · 화이트글러브 설치</dd>
+              </div>
+            </dl>
+
+            <div class="summary-total">
+              <span class="mono" data-i18n="sum_total">ESTIMATED TOTAL</span>
+              <strong class="mono" id="sumTotal">₩4,800,000</strong>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--full" data-open-modal="reserve" data-i18n="sum_cta">
+              프라이빗 예약 및 청음 신청
+            </button>
+            <p class="summary-note" data-i18n="sum_note">
+              예약금 결제 없이 한남동·취리히 프라이빗 리스닝 룸 청음 후 최종 결정하실 수 있습니다.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARCHITECTURAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <span class="mono footer-label">ATELIER SEOUL</span>
+          <p>742 Hannam-daero, Yongsan-gu<br />Seoul 04418, Republic of Korea</p>
+          <span class="mono clock-readout" id="clockSeoul">KST --:--:--</span>
+        </div>
+        <div class="footer-col">
+          <span class="mono footer-label">LAB ZURICH</span>
+          <p>Seefeldstrasse 118<br />8008 Zürich, Switzerland</p>
+          <span class="mono clock-readout" id="clockZurich">CET --:--:--</span>
+        </div>
+        <div class="footer-col">
+          <span class="mono footer-label">INDEX</span>
+          <ul class="footer-links">
+            <li><a href="#acoustics" data-i18n="nav_acoustics">음향 구조</a></li>
+            <li><a href="#calibration" data-i18n="nav_calibration">캘리브레이션</a></li>
+            <li><a href="#craft" data-i18n="nav_craft">크래프트</a></li>
+            <li><a href="#space" data-i18n="nav_space">공간 시뮬레이터</a></li>
+            <li><a href="#editions" data-i18n="nav_editions">에디션</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="mono footer-label">PRIVATE INQUIRIES</span>
+          <p>atelier@son-acoustics.studio</p>
+          <button type="button" class="btn btn--ghost btn--sm" data-open-modal="reserve" data-i18n="footer_book">청음 세션 예약</button>
+        </div>
+      </div>
+
+      <div class="footer-monument" aria-hidden="true">SŌN 01</div>
+
+      <div class="footer-bottom mono">
+        <span>© 2026 SŌN ACOUSTICS STUDIO. ALL RIGHTS RESERVED.</span>
+        <span>ENGINEERED WITH PRECISION · DEPLOYED ON CLOUDFLARE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESERVATION MODAL -->
+  <div class="modal-backdrop" id="reserveModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="mono modal-eyebrow">PRIVATE ALLOCATION · EDITION 2026</span>
+          <h3 id="modalTitle" data-i18n="modal_title">프라이빗 예약 & 청음 신청</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      </div>
+
+      <form id="reserveForm" class="modal-form">
+        <div class="modal-selection mono" id="modalSelectionSummary">
+          RAW 6061-T6 SILVER · 1 UNIT · ₩4,800,000
+        </div>
+
+        <div class="form-field">
+          <label for="resName" data-i18n="f_name">성함</label>
+          <input type="text" id="resName" required placeholder="홍길동 / Alex Kim" />
+        </div>
+
+        <div class="form-field">
+          <label for="resEmail" data-i18n="f_email">이메일</label>
+          <input type="email" id="resEmail" required placeholder="name@studio.com" />
+        </div>
+
+        <div class="form-field">
+          <label for="resLounge" data-i18n="f_lounge">선호 리스닝 룸</label>
+          <select id="resLounge">
+            <option value="SEOUL">Seoul · Hannam Atelier</option>
+            <option value="ZURICH">Zurich · Seefeld Acoustic Lab</option>
+            <option value="REMOTE">Direct Allocation (No Visit)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full" data-i18n="f_submit">
+          고유 시리얼 예약 확정
+        </button>
+      </form>
+
+      <div class="modal-success" id="modalSuccess" hidden>
+        <div class="success-badge mono">ALLOCATION CONFIRMED</div>
+        <h4 data-i18n="suc_title">프라이빗 예약 코드가 발급되었습니다.</h4>
+        <div class="serial-ticket mono" id="issuedCode">SON-01-KR-0142</div>
+        <p data-i18n="suc_desc">
+          담당 어쿠스틱 큐레이터가 영업일 기준 24시간 이내에 프라이빗 청음 일정을 안내해 드립니다.
+        </p>
+        <button type="button" class="btn btn--ghost btn--full" id="doneModal" data-i18n="suc_done">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
